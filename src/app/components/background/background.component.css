@@ -1,0 +1,158 @@
+.bg-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none; 
+  z-index: 0; 
+  overflow: hidden;
+}
+
+.falling-track {
+  position: absolute;
+  top: -30vh;
+  pointer-events: auto; 
+  animation: fallDown linear forwards;
+  z-index: 1;
+}
+
+.falling-track.paused {
+  animation-play-state: paused;
+  z-index: 50; 
+}
+
+@keyframes fallDown {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(140vh); }
+}
+
+.photo-wrapper {
+  transform: rotate(var(--rot));
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-origin: center;
+  opacity: 0.85;
+}
+
+.photo-wrapper:hover {
+  transform: scale(1.6) rotate(0deg);
+  opacity: 1;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,0.4));
+}
+
+.polaroid {
+  background: white;
+  padding: 8px 8px 30px 8px;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.caption {
+  position: absolute;
+  bottom: 5px; left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: #c9184a;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-wrapper:hover .caption {
+  opacity: 1;
+}
+
+.heart-wrapper {
+  transform: scale(0.4) rotate(var(--rot));
+  perspective: 1000px; 
+  cursor: pointer;
+  opacity: 0.9;
+  transition: transform 0.4s;
+}
+
+.heart-wrapper:hover {
+  transform: scale(0.5) rotate(var(--rot));
+  opacity: 1;
+}
+
+.flipper {
+  width: 100%; height: 100%;
+  position: relative;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.heart-wrapper.opened .flipper {
+  transform: rotateY(180deg);
+}
+.heart-wrapper.opened {
+  z-index: 100;
+  transform: scale(1) rotate(0deg) !important; 
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%; height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden; 
+  display: flex;
+  align-items: center; justify-content: center;
+}
+
+.front .origami-svg {
+  width: 100%; height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+} 
+
+.compliment-card {
+  background: #fff0f3;
+  border: 2px dashed #ffb3c6;
+  border-radius: 12px;
+  padding: 15px 25px;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.8rem;
+  color: #9d123d;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  width: max-content;
+  max-width: 220px; 
+}
+
+.photo-wrapper.caught, .heart-wrapper.caught {
+  transform: scale(1.6) rotate(var(--rot)) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bg-container.minigame-mode .photo-wrapper,
+.bg-container.minigame-mode .heart-wrapper {
+  filter: drop-shadow(0 0 25px #ff4d6d) brightness(1.3);
+  z-index: 600;
+}
+
+.bg-container.minigame-mode .polaroid {
+  border: 4px solid #ff4d6d;
+  box-shadow: 0 0 30px #ff4d6d, inset 0 0 15px #ff4d6d;
+}
+
+.photo-wrapper.caught, .heart-wrapper.caught {
+  transform: scale(2) rotate(var(--rot)) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  filter: brightness(3) drop-shadow(0 0 50px white) !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

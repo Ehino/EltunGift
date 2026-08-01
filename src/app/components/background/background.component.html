@@ -1,0 +1,57 @@
+<div class="bg-container" [class.minigame-mode]="isMinigame">
+  <div *ngFor="let item of items; trackBy: trackById" 
+       class="falling-track"
+       [class.paused]="item.paused"
+       [style.left.vw]="item.x"
+       [style.animation-duration.s]="item.duration">
+    
+    <div *ngIf="item.type === 'photo'"
+         class="photo-wrapper"
+         [class.caught]="item.caught"
+         [style.--rot]="item.rotation + 'deg'"
+         [style.width.px]="item.size"
+         (click)="catchItem(item, $event)"
+         (mouseenter)="!isMinigame && (item.paused = true)"
+         (mouseleave)="!isMinigame && (item.paused = false)">
+         
+      <div class="polaroid">
+        <img [src]="item.content" alt="memory">
+        <div class="caption">{{ item.caption }}</div>
+      </div>
+    </div>
+
+    <div *ngIf="item.type === 'heart'"
+         class="heart-wrapper"
+         [class.caught]="item.caught"
+         [style.--rot]="item.rotation + 'deg'"
+         [style.width.px]="item.size"
+         [style.height.px]="item.size"
+         [class.opened]="item.opened"
+         (click)="toggleHeart(item, $event)"
+         (mouseenter)="!isMinigame && (item.paused = true)"
+         (mouseleave)="!isMinigame && (item.paused = false)">
+         
+      <div class="flipper">
+        <div class="front">
+          <svg viewBox="0 0 120 130" class="origami-svg" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0, 8)" fill="rgba(80, 10, 30, 0.2)">
+              <polygon points="60 100, 20 60, 60 60" />
+              <polygon points="20 60, 60 60, 60 40, 40 20, 20 40" />
+              <polygon points="60 100, 100 60, 60 60" />
+              <polygon points="100 60, 60 60, 60 40, 80 20, 100 40" />
+            </g>
+            <polygon points="60 100, 20 60, 60 60" fill="#e01d54" />
+            <polygon points="20 60, 60 60, 60 40, 40 20, 20 40" fill="#ff4d6d" />
+            <polygon points="60 100, 100 60, 60 60" fill="#c01446" />
+            <polygon points="100 60, 60 60, 60 40, 80 20, 100 40" fill="#ff758f" />
+            <line x1="60" y1="40" x2="60" y2="100" stroke="#9d123d" stroke-width="1" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="back">
+          <div class="compliment-card">{{ item.content }}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

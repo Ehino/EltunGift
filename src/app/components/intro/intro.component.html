@@ -1,0 +1,61 @@
+<div class="intro-container">
+  <div class="glass-card">
+
+    <div class="stage-container" *ngIf="stage === 'initial'">
+      <h1 class="title">Привет, любимая ❤️</h1>
+      <p class="subtitle">Готова пройти тест на знание наших отношений?</p>
+
+      <div class="button-group dynamic-group">
+        
+
+        <div class="yes-wrapper">
+
+          <div class="arrows-hint" *ngIf="refuseHovers >= 2">
+            <span class="arrow arr-top">▼</span>
+            <span class="arrow arr-bottom">▲</span>
+            <span class="arrow arr-left">▶</span>
+            <span class="arrow arr-right">◀</span>
+          </div>
+          
+          <button class="btn btn-yes"
+                  [style.transform]="'scale(' + yesScale + ')'"
+                  (click)="onStart()">
+            Пройти опрос
+          </button>
+        </div>
+
+
+        <button class="btn btn-no"
+                [ngStyle]="noBtnStyle"
+                [style.transform]="'scale(' + noScale + ')'"
+                (mouseenter)="moveNoButton()"
+                (click)="clickNo()">
+          Отказаться
+        </button>
+        
+      </div>
+    </div>
+
+
+    <div class="stage-container" *ngIf="stage === 'question'">
+      <h1 class="title">Ты меня не любишь? 🥺</h1>
+      
+      <div class="button-group static-group">
+        <button class="btn btn-yes" (click)="clickLove()">Люблю ❤️</button>
+        <button class="btn btn-no" (click)="clickNotLove()">Не люблю 💔</button>
+      </div>
+    </div>
+
+
+    <div class="stage-container" *ngIf="stage === 'angry'">
+      <h1 class="title">Так, я не понял 🤨</h1>
+      
+      <div class="button-group static-group">
+        <button class="btn btn-yes pulse-angry" (click)="onStart()">
+          Пройти опрос
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

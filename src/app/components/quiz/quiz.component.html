@@ -1,0 +1,58 @@
+<div class="quiz-container">
+  
+  <div class="cinema-system" [class.active]="projectorActive">
+    <div class="cinema-wrapper">
+      
+      <div class="screen-container">
+        <div class="rope rope-left"></div>
+        <div class="rope rope-right"></div>
+        <div class="cinema-screen">
+           <video #cinemaVideo [src]="currentQuestion?.videoSrc" playsinline (ended)="onVideoEnded()"></video>
+        </div>
+      </div>
+
+      <div class="projector-hardware">
+         <div class="lens"></div>
+         <div class="light-beam" *ngIf="projectorActive"></div>
+      </div>
+
+    </div>
+  </div>
+  
+  <audio #projectorAudio loop src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_3d1985ea59.mp3?filename=film-projector-1052.mp3" preload="auto"></audio>
+
+  <div class="quiz-card" [class.shake]="shakeCard" [class.shifted]="projectorActive">
+    <h3 class="question-counter">Вопрос {{ currentIndex + 1 }} / 15</h3>
+    
+    <div class="progress-container">
+      <div class="progress-bar" [style.width.%]="score"></div>
+      <div class="progress-text">Шкала любви: {{ score }}%</div>
+    </div>
+
+    <h2 class="question-title">{{ currentQuestion?.prompt }}</h2>
+    <p class="question-subtitle" *ngIf="currentQuestion?.subtitle">{{ currentQuestion?.subtitle }}</p>
+
+    <div class="options-grid" *ngIf="!currentQuestion?.freeText">
+      <button class="option-btn" 
+              *ngFor="let opt of currentQuestion?.options" 
+              (click)="handleAnswer(opt.id, $event)"
+              [disabled]="answered">
+        {{ opt.text }}
+      </button>
+    </div>
+
+    <div class="text-input-group" *ngIf="currentQuestion?.freeText">
+      <input type="text" class="text-input" [(ngModel)]="textAnswer" placeholder="Пиши сюда ❤️" 
+             (keyup.enter)="handleTextAnswer($event)" [disabled]="answered">
+      <button class="submit-btn" (click)="handleTextAnswer($event)" [disabled]="answered || !textAnswer.trim()">Ответить</button>
+    </div>
+  </div>
+
+  <div class="alert-overlay" *ngIf="customAlert">
+    <div class="custom-alert">
+      <h3>{{ customAlert }}</h3>
+      <button class="submit-btn" (click)="alertUnderstood()">Поняла 🥺</button>
+    </div>
+  </div>
+
+</div>

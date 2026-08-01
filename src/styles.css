@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+
+/* Глобальные настройки и шрифты */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2a1a22 0%, #7a1334 100%);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Запрещаем скролл */
+  
+  /* МАГИЯ: Кастомный курсор-морковка (SVG закодирован прямо в CSS) */
+cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M14.5 9.5L22.5 17.5C22 18.5 21.5 20.5 22.5 21C24.5 22 26 19.5 25.5 17.5C26.5 18 29.1 18.5 29.5 17C30 15 27.2 13.5 26.5 13C28 11 29 8 25.5 6.5C24 4 21 3 19 4.5C18.5 4.8 17 2 15 2.5C13.5 2.9 14 5.5 14.5 6.5C12.5 6 10 7.5 11 9.5C11.5 10.5 13.5 10 14.5 9.5Z' fill='%2332cd32'/><path d='M14.5 9.5L9.5 14.5C6 18 3 24 2.5 27.5C2.4 28.5 3.5 29.6 4.5 29.5C8 29 14 26 17.5 22.5L22.5 17.5Z' fill='%23ff8c00'/></svg>") 2 2, auto !important;
+}
+
+/* При наведении на кнопки морковка "кликает" (наклоняется) */
+button, a, input {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' style='transform: rotate(-15deg);'><path d='M14.5 9.5L22.5 17.5C22 18.5 21.5 20.5 22.5 21C24.5 22 26 19.5 25.5 17.5C26.5 18 29.1 18.5 29.5 17C30 15 27.2 13.5 26.5 13C28 11 29 8 25.5 6.5C24 4 21 3 19 4.5C18.5 4.8 17 2 15 2.5C13.5 2.9 14 5.5 14.5 6.5C12.5 6 10 7.5 11 9.5C11.5 10.5 13.5 10 14.5 9.5Z' fill='%2332cd32'/><path d='M14.5 9.5L9.5 14.5C6 18 3 24 2.5 27.5C2.4 28.5 3.5 29.6 4.5 29.5C8 29 14 26 17.5 22.5L22.5 17.5Z' fill='%23ff8c00'/></svg>") 2 2, pointer !important;
+}
+
+/* Шрифты для заголовков */
+h1, h2, h3 {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+}

@@ -1,0 +1,50 @@
+.kisses-container {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(42, 26, 34, 0.85); backdrop-filter: blur(8px);
+  z-index: 1000; padding: 20px; text-align: center;
+}
+
+.progress-container {
+  width: 90%; max-width: 500px; height: 30px;
+  background: #ffe5ec; border-radius: 15px; margin-bottom: 40px;
+  position: relative; border: 2px solid #ffb3c6; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.progress-bar {
+  height: 100%; background: linear-gradient(90deg, #ff4d6d, #ff758f);
+  border-radius: 13px; transition: width 0.3s ease-out;
+}
+
+.progress-text {
+  position: absolute; top: 0; left: 0; width: 100%;
+  font-size: 1rem; line-height: 26px; color: white;
+  font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.title { color: #fff; font-family: 'Caveat', cursive; font-size: 2.5rem; margin-bottom: 40px; }
+
+.kiss-emoji {
+  font-size: 150px; cursor: pointer; transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none; filter: drop-shadow(0 10px 30px rgba(255, 77, 109, 0.8));
+}
+
+.success-screen { animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+.final-text {
+  color: #ffb3c6; font-family: 'Caveat', cursive; font-size: 3rem;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.5); margin-bottom: 40px;
+}
+
+.envelope-btn {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f); border: none; padding: 15px 30px;
+  font-size: 1.5rem; border-radius: 15px; color: white; font-family: 'Inter', sans-serif;
+  cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(255, 77, 109, 0.5);
+}
+
+.envelope-btn:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(255, 77, 109, 0.8); }
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}

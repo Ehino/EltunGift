@@ -1,0 +1,82 @@
+<div class="envelope-container">
+  
+  <!-- АНИМИРОВАННЫЙ КОНВЕРТ -->
+  <div class="envelope-wrapper flying-cartoon" [class.hidden]="isOpen" (click)="openEnvelope()">
+    <div class="envelope-body"></div>
+    <div class="front-pocket"></div>
+    <div class="top-flap"></div>
+    
+    <!-- Пульсирующее сердечко -->
+    <div class="wax-seal glowing">❤️</div>
+  </div>
+
+  <!-- РАСКРЫТОЕ ПИСЬМО (Поделено на 3 секции) -->
+  <div class="letter-modal" [class.show]="isOpen">
+    
+    <!-- Секция 1: Верхний Прямоугольник (ТЕКСТ СО СКРОЛЛОМ) -->
+    <div class="letter-top scrollable-text">
+      <h2 class="letter-title">С Днём Рождения, моя любимая! ❤️</h2>
+      
+      <div class="letter-text custom-letter">
+        <p>Тебе сегодня 26, и 2 из них ты решила подарить именно мне. Хоть ты и считаешь меня рыбкой-гуппи 🐟, я помню эволюцию своих чувств к тебе: от «какая же она милая и красивая» до «я хочу, чтобы она стала мамой наших прекрасных детей».</p>
+
+        <p>Кто ты для меня? Я люблю тебя всегда — разница лишь в том, что с каждым днём мои чувства становятся глубже и осознаннее. Ты — первый человек в моей жизни, ради которого я готов меняться, с которым хочу просыпаться и засыпать каждый день до самой старости. Ты — та, чьи небольшие истерики по пустякам я готов терпеть и принимать, потому что именно это и делает тебя моей <b>Жанелькой</b>, навсегда поселившейся в моём сердечке.</p>
+
+        <p>Пусть в твоих глазах всегда горит тот самый огонёк, который я полюбил с первого взгляда. Я безумно рад, что судьба подарила мне тебя, и верю: наше будущее будет светлым, ярким и по-настоящему счастливым ✨ Ты — моё самое тёплое «сегодня» и самое желанное «завтра».</p>
+
+        <div class="ps-block">
+          <p><b>P.S.</b> Ты бываешь разной, но каждую тебя я люблю и обожаю за свои особенности:</p>
+          <ul>
+            <li><b>Пупсика</b> — за позитив и поддержку</li>
+            <li><b>Злюку</b> — за честность и прямолинейность</li>
+            <li><b>Драму квин</b> — за то, что не дает соскучиться</li>
+            <li><b>Жопика</b> — за милость и заботу</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Нижняя часть: 2 Квадрата (ВСЕГДА НА ВИДУ) -->
+    <div class="letter-bottom">
+      
+      <!-- Секция 2: Левый Квадрат (QR код под цепями) -->
+      <div class="letter-box qr-section">
+        
+        <!-- Сам QR код -->
+        <div class="qr-code-wrapper">
+          <img src="/photo/qr.jpeg" alt="QR" onerror="this.style.display='none'">
+        </div>
+
+        <!-- Розовая заслонка с цепями -->
+        <div class="lock-cover" [class.broken]="isUnlocked" (click)="clickLock($event)">
+          
+          <svg class="chain chain-left" viewBox="0 0 100 20" preserveAspectRatio="none">
+            <path d="M0 10 L100 10" stroke="#444" stroke-width="6" stroke-dasharray="14,6" fill="none"/>
+          </svg>
+          <svg class="chain chain-right" viewBox="0 0 100 20" preserveAspectRatio="none">
+            <path d="M0 10 L100 10" stroke="#444" stroke-width="6" stroke-dasharray="14,6" fill="none"/>
+          </svg>
+
+          <!-- Сам замочек -->
+          <div class="padlock-wrapper" 
+               [class.shake-1]="lockClicks === 1" 
+               [class.shake-2]="lockClicks === 2">
+            <span class="emoji-huge">{{ lockClicks >= 2 ? '🔓' : '🔒' }}</span>
+          </div>
+
+          <h3 class="hint-text" *ngIf="lockClicks === 0">Сломай замок! (x3)</h3>
+          <h3 class="hint-text" *ngIf="lockClicks === 1">Ещё чуть-чуть! (x2)</h3>
+          <h3 class="hint-text text-red" *ngIf="lockClicks === 2">БЕЙ! (x1)</h3>
+
+        </div>
+      </div>
+
+      <!-- Секция 3: Правый Квадрат (Видео) -->
+      <div class="letter-box video-section">
+        <video src="/photo/envelope_video.webm" controls playsinline preload="auto"></video>
+      </div>
+
+    </div>
+  </div>
+
+</div>

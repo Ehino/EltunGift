@@ -1,0 +1,84 @@
+<div class="minigame-ui" *ngIf="phase === 'catching'">
+  <div class="glass-header">
+    <h2>Секретный уровень: Поймай нашу любовь!</h2>
+    <div class="counters">
+      <div class="counter" [class.done]="photosCaught >= target">📸 Фото: {{ photosCaught }} / {{ target }}</div>
+      <div class="counter" [class.done]="heartsCaught >= target">💖 Сердечки: {{ heartsCaught }} / {{ target }}</div>
+    </div>
+  </div>
+  <div class="success-banner" *ngIf="photosCaught >= target && heartsCaught >= target">
+    <h2 class="animate-bounce">Открываю следующий этап 🔓</h2>
+  </div>
+</div>
+
+<div class="physics-arena" *ngIf="phase === 'chest'">
+  
+  <h2 class="hint-text animate-pulse" *ngIf="!carrot.broken">Швырни морковку об стены, чтобы разбить её! 🥕💥</h2>
+  <h2 class="hint-text text-green" *ngIf="carrot.broken && !chest.open">Неси ключ к замочной скважине! 🗝️</h2>
+  <h2 class="hint-text text-gold" *ngIf="chest.open">Дополнительные вопросы разблокированы! ✨⭐</h2>
+
+  <div class="real-chest" 
+       [style.left.px]="chest.x" 
+       [style.top.px]="chest.y" 
+       [style.width.px]="chest.w" 
+       [style.height.px]="chest.h"
+       [class.open]="chest.open"
+       [class.glow]="carrot.broken && !chest.open">
+    <div class="chest-magic" *ngIf="chest.open">✨⭐✨</div>
+    <div class="chest-lid">
+      <div class="chest-strap left"></div>
+      <div class="chest-strap right"></div>
+    </div>
+    <div class="chest-body">
+      <div class="chest-strap left"></div>
+      <div class="chest-strap right"></div>
+      <div class="keyhole-panel">
+        <div class="hole-circle"></div>
+        <div class="hole-base"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carrot-physics" 
+       *ngIf="!carrot.broken"
+       [style.left.px]="carrot.x" 
+       [style.top.px]="carrot.y"
+       (mousedown)="startDragCarrot($event)">
+    
+    <svg class="svg-carrot-huge" viewBox="0 0 32 32">
+      <!-- Зеленая ботва -->
+      <path d="M14.5 9.5L22.5 17.5C22 18.5 21.5 20.5 22.5 21C24.5 22 26 19.5 25.5 17.5C26.5 18 29.1 18.5 29.5 17C30 15 27.2 13.5 26.5 13C28 11 29 8 25.5 6.5C24 4 21 3 19 4.5C18.5 4.8 17 2 15 2.5C13.5 2.9 14 5.5 14.5 6.5C12.5 6 10 7.5 11 9.5C11.5 10.5 13.5 10 14.5 9.5Z" fill="#32cd32"/>
+      <!-- Оранжевое тело -->
+      <path d="M14.5 9.5L9.5 14.5C6 18 3 24 2.5 27.5C2.4 28.5 3.5 29.6 4.5 29.5C8 29 14 26 17.5 22.5L22.5 17.5Z" fill="#ff8c00"/>
+    </svg>
+
+    <svg *ngIf="carrot.hits >= 1" class="crack" viewBox="0 0 100 100">
+      <path d="M 40 35 L 50 48 L 45 55 L 55 68" stroke="#361000" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <svg *ngIf="carrot.hits >= 2" class="crack" viewBox="0 0 100 100">
+      <path d="M 65 40 L 55 52 L 60 62 L 50 72" stroke="#361000" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 50 48 L 35 50 M 55 52 L 65 55" stroke="#361000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="carrot-debris" *ngIf="carrot.broken" [style.left.px]="carrot.x" [style.top.px]="carrot.y">
+    <svg class="svg-carrot-small p1" viewBox="0 0 32 32">
+      <path d="M14.5 9.5L22.5 17.5C22 18.5 21.5 20.5 22.5 21C24.5 22 26 19.5 25.5 17.5C26.5 18 29.1 18.5 29.5 17C30 15 27.2 13.5 26.5 13C28 11 29 8 25.5 6.5C24 4 21 3 19 4.5C18.5 4.8 17 2 15 2.5C13.5 2.9 14 5.5 14.5 6.5C12.5 6 10 7.5 11 9.5C11.5 10.5 13.5 10 14.5 9.5Z" fill="#32cd32"/><path d="M14.5 9.5L9.5 14.5C6 18 3 24 2.5 27.5C2.4 28.5 3.5 29.6 4.5 29.5C8 29 14 26 17.5 22.5L22.5 17.5Z" fill="#ff8c00"/>
+    </svg>
+    <svg class="svg-carrot-small p2" viewBox="0 0 32 32">
+      <path d="M14.5 9.5L22.5 17.5C22 18.5 21.5 20.5 22.5 21C24.5 22 26 19.5 25.5 17.5C26.5 18 29.1 18.5 29.5 17C30 15 27.2 13.5 26.5 13C28 11 29 8 25.5 6.5C24 4 21 3 19 4.5C18.5 4.8 17 2 15 2.5C13.5 2.9 14 5.5 14.5 6.5C12.5 6 10 7.5 11 9.5C11.5 10.5 13.5 10 14.5 9.5Z" fill="#32cd32"/><path d="M14.5 9.5L9.5 14.5C6 18 3 24 2.5 27.5C2.4 28.5 3.5 29.6 4.5 29.5C8 29 14 26 17.5 22.5L22.5 17.5Z" fill="#ff8c00"/>
+    </svg>
+    <svg class="svg-carrot-small p3" viewBox="0 0 32 32">
+      <path d="M14.5 9.5L22.5 17.5C22 18.5 21.5 20.5 22.5 21C24.5 22 26 19.5 25.5 17.5C26.5 18 29.1 18.5 29.5 17C30 15 27.2 13.5 26.5 13C28 11 29 8 25.5 6.5C24 4 21 3 19 4.5C18.5 4.8 17 2 15 2.5C13.5 2.9 14 5.5 14.5 6.5C12.5 6 10 7.5 11 9.5C11.5 10.5 13.5 10 14.5 9.5Z" fill="#32cd32"/><path d="M14.5 9.5L9.5 14.5C6 18 3 24 2.5 27.5C2.4 28.5 3.5 29.6 4.5 29.5C8 29 14 26 17.5 22.5L22.5 17.5Z" fill="#ff8c00"/>
+    </svg>
+  </div>
+
+  <div class="key-item" 
+       *ngIf="carrot.broken && !key.unlocked"
+       [style.left.px]="key.x" 
+       [style.top.px]="key.y"
+       (mousedown)="startDragKey($event)">
+    <span class="emoji-huge">🗝️</span>
+  </div>
+
+</div>

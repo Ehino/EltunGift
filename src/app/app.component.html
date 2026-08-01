@@ -1,0 +1,37 @@
+<div class="app-container">
+  <app-background 
+     [score]="loveScore" 
+     [isMinigame]="currentStage === 'minigame'"
+     (itemCaught)="handleCatch($event)">
+  </app-background>
+
+  <ng-container [ngSwitch]="currentStage">
+    <app-intro *ngSwitchCase="'intro'" (startQuiz)="changeStage('quiz')" (triggerTrap)="changeStage('trap')"></app-intro>
+
+    <app-quiz 
+      *ngSwitchCase="'quiz'" 
+      [score]="loveScore"
+      [startIndex]="quizStartIndex"
+      (scoreUpdated)="updateScore($event)"
+      (quizCompleted)="handleQuizEvent($event)">
+    </app-quiz>
+
+    <app-minigame 
+      *ngSwitchCase="'minigame'"
+      [photosCaught]="photosCaught"
+      [heartsCaught]="heartsCaught"
+      [target]="minigameTarget"
+      (completed)="finishMinigame()">
+    </app-minigame>
+
+    <app-kisses 
+      *ngSwitchCase="'kisses'"
+      [score]="loveScore"
+      (scoreUpdated)="updateScore($event)"
+      (completed)="handleQuizEvent('envelope')">
+    </app-kisses>
+    
+
+    <app-envelope *ngSwitchCase="'envelope'"></app-envelope>
+  </ng-container>
+</div>

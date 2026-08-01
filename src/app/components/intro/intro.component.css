@@ -1,0 +1,85 @@
+.intro-container {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+  padding: 50px; border-radius: 20px; text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2); border: 2px solid #ffb3c6;
+  max-width: 600px; width: 90%; min-height: 300px;
+  display: flex; flex-direction: column; justify-content: center;
+  pointer-events: auto;
+}
+
+.title { font-family: 'Caveat', cursive; font-size: 3.5rem; color: #ff4d6d; margin: 0 0 10px 0; }
+.subtitle { font-family: 'Inter', sans-serif; font-size: 1.2rem; color: #444; margin-bottom: 40px; }
+
+
+.button-group {
+  display: flex; gap: 30px; justify-content: center; align-items: center;
+}
+.dynamic-group { min-height: 150px; } 
+
+
+.btn {
+  position: relative; 
+  padding: 15px 30px; font-size: 1.2rem; border-radius: 12px; border: none; cursor: pointer;
+  font-family: 'Inter', sans-serif; font-weight: bold;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), top 0.2s, left 0.2s;
+  transform-origin: center;
+}
+
+.btn-yes { background: linear-gradient(135deg, #ff4d6d, #ff758f); color: white; box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4); z-index: 10; }
+.btn-yes:hover { filter: brightness(1.1); }
+.btn-no { background: #f0f0f0; color: #555; box-shadow: 0 5px 10px rgba(0,0,0,0.1); z-index: 5; }
+
+
+.yes-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+.pulse-angry {
+  animation: angryPulse 1.2s infinite; font-size: 1.5rem; padding: 20px 50px;
+}
+@keyframes angryPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(255, 77, 109, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+}
+
+.yes-wrapper { position: relative; display: flex; align-items: center; justify-content: center; }
+
+.arrows-hint {
+  position: absolute; inset: 0; pointer-events: none; z-index: 20;
+}
+
+.arrow {
+  position: absolute;
+  font-size: 28px;
+  color: #ff4d6d;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  animation: 0.5s infinite alternate ease-in-out;
+}
+
+.arr-top { top: -35px; left: 50%; transform: translateX(-50%); animation-name: bounceTop; }
+.arr-bottom { bottom: -35px; left: 50%; transform: translateX(-50%); animation-name: bounceBottom; }
+.arr-left { left: -35px; top: 50%; transform: translateY(-50%); animation-name: bounceLeft; }
+.arr-right { right: -35px; top: 50%; transform: translateY(-50%); animation-name: bounceRight; }
+
+@keyframes bounceTop { 
+  0% { transform: translate(-50%, -10px); } 
+  100% { transform: translate(-50%, 5px); } 
+}
+@keyframes bounceBottom { 
+  0% { transform: translate(-50%, 10px); } 
+  100% { transform: translate(-50%, -5px); } 
+}
+@keyframes bounceLeft { 
+  0% { transform: translate(-10px, -50%); } 
+  100% { transform: translate(5px, -50%); } 
+}
+@keyframes bounceRight { 
+  0% { transform: translate(10px, -50%); } 
+  100% { transform: translate(-5px, -50%); } 
+}

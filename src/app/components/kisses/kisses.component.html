@@ -1,0 +1,22 @@
+<div class="kisses-container">
+  
+  <div class="progress-container">
+    <div class="progress-bar" [style.width.%]="score"></div>
+    <div class="progress-text">Шкала любви: {{ score }}%</div>
+  </div>
+
+  <h2 class="title" *ngIf="!isFinished">Твоя любовь еще не на 100%! Кликай, чтобы добить шкалу! 👇</h2>
+
+  <div class="kiss-emoji" 
+       *ngIf="!isFinished" 
+       [style.transform]="'scale(' + kissScale + ')'" 
+       (click)="clickKiss($event)">
+    💋
+  </div>
+
+  <div class="success-screen" *ngIf="isFinished">
+    <h2 class="final-text">Я тебя люблю, даже если ты не знаешь всего ❤️</h2>
+    <button class="envelope-btn" (click)="finish()">Открыть подарок 💌</button>
+  </div>
+
+</div>
